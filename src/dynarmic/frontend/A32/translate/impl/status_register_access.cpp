@@ -12,7 +12,14 @@ namespace Dynarmic::A32 {
 // CPS<effect> <iflags>{, #<mode>}
 // CPS #<mode>
 bool TranslatorVisitor::arm_CPS() {
-    return InterpretThisInstruction();
+    // Previously: return InterpretThisInstruction();
+    // This instruction (privileged/kernel-mode on real hardware) has no
+    // interpreter-fallback implementation in Azahar's own core on ANY
+    // backend (see ArmDynarmicCallbacks::InterpreterFallback, which is a
+    // hard UNREACHABLE_MSG crash) or the arm64 JIT backend's codegen path
+    // (ASSERT_FALSE). Treat it the same as any other unsupported/invalid
+    // opcode instead of unconditionally aborting the whole process.
+    return UndefinedInstruction();
 }
 
 // MRS<c> <Rd>, <spec_reg>
@@ -104,7 +111,14 @@ bool TranslatorVisitor::arm_MSR_reg(Cond cond, unsigned mask, Reg n) {
 
 // RFE{<amode>} <Rn>{!}
 bool TranslatorVisitor::arm_RFE() {
-    return InterpretThisInstruction();
+    // Previously: return InterpretThisInstruction();
+    // This instruction (privileged/kernel-mode on real hardware) has no
+    // interpreter-fallback implementation in Azahar's own core on ANY
+    // backend (see ArmDynarmicCallbacks::InterpreterFallback, which is a
+    // hard UNREACHABLE_MSG crash) or the arm64 JIT backend's codegen path
+    // (ASSERT_FALSE). Treat it the same as any other unsupported/invalid
+    // opcode instead of unconditionally aborting the whole process.
+    return UndefinedInstruction();
 }
 
 // SETEND <endian_specifier>
@@ -115,7 +129,14 @@ bool TranslatorVisitor::arm_SETEND(bool E) {
 
 // SRS{<amode>} SP{!}, #<mode>
 bool TranslatorVisitor::arm_SRS() {
-    return InterpretThisInstruction();
+    // Previously: return InterpretThisInstruction();
+    // This instruction (privileged/kernel-mode on real hardware) has no
+    // interpreter-fallback implementation in Azahar's own core on ANY
+    // backend (see ArmDynarmicCallbacks::InterpreterFallback, which is a
+    // hard UNREACHABLE_MSG crash) or the arm64 JIT backend's codegen path
+    // (ASSERT_FALSE). Treat it the same as any other unsupported/invalid
+    // opcode instead of unconditionally aborting the whole process.
+    return UndefinedInstruction();
 }
 
 }  // namespace Dynarmic::A32

@@ -866,11 +866,25 @@ bool TranslatorVisitor::arm_LDMIB(Cond cond, bool W, Reg n, RegList list) {
 }
 
 bool TranslatorVisitor::arm_LDM_usr() {
-    return InterpretThisInstruction();
+    // Previously: return InterpretThisInstruction();
+    // This instruction (privileged/kernel-mode on real hardware) has no
+    // interpreter-fallback implementation in Azahar's own core on ANY
+    // backend (see ArmDynarmicCallbacks::InterpreterFallback, which is a
+    // hard UNREACHABLE_MSG crash) or the arm64 JIT backend's codegen path
+    // (ASSERT_FALSE). Treat it the same as any other unsupported/invalid
+    // opcode instead of unconditionally aborting the whole process.
+    return UndefinedInstruction();
 }
 
 bool TranslatorVisitor::arm_LDM_eret() {
-    return InterpretThisInstruction();
+    // Previously: return InterpretThisInstruction();
+    // This instruction (privileged/kernel-mode on real hardware) has no
+    // interpreter-fallback implementation in Azahar's own core on ANY
+    // backend (see ArmDynarmicCallbacks::InterpreterFallback, which is a
+    // hard UNREACHABLE_MSG crash) or the arm64 JIT backend's codegen path
+    // (ASSERT_FALSE). Treat it the same as any other unsupported/invalid
+    // opcode instead of unconditionally aborting the whole process.
+    return UndefinedInstruction();
 }
 
 static bool STMHelper(A32::IREmitter& ir, bool W, Reg n, RegList list, IR::U32 start_address, IR::U32 writeback_address) {
@@ -951,7 +965,14 @@ bool TranslatorVisitor::arm_STMIB(Cond cond, bool W, Reg n, RegList list) {
 }
 
 bool TranslatorVisitor::arm_STM_usr() {
-    return InterpretThisInstruction();
+    // Previously: return InterpretThisInstruction();
+    // This instruction (privileged/kernel-mode on real hardware) has no
+    // interpreter-fallback implementation in Azahar's own core on ANY
+    // backend (see ArmDynarmicCallbacks::InterpreterFallback, which is a
+    // hard UNREACHABLE_MSG crash) or the arm64 JIT backend's codegen path
+    // (ASSERT_FALSE). Treat it the same as any other unsupported/invalid
+    // opcode instead of unconditionally aborting the whole process.
+    return UndefinedInstruction();
 }
 
 }  // namespace Dynarmic::A32
